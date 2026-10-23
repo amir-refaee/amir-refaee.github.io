@@ -20,24 +20,27 @@ const items = await Promise.all(
       items.length === 0 ? (
         <p class="rounded-2xl border border-dashed border-line px-6 py-10 text-center text-muted">More here soon.</p>
       ) : (
-        <div class="grid gap-x-8 gap-y-16 md:grid-cols-2">
+        <div class="space-y-20 md:space-y-28">
           {items.map(({ item, Content }, i) => (
-            <article class:list={[i === 0 && 'md:col-span-2 md:grid md:grid-cols-[3fr_2fr] md:items-end md:gap-10']}>
-              <figure>
+            <article
+              class:list={[
+                'md:grid md:items-center md:gap-12',
+                i % 2 === 1 ? 'md:grid-cols-[2fr_3fr]' : 'md:grid-cols-[3fr_2fr]',
+              ]}
+            >
+              {/* Alternate photo left / photo right down the page. */}
+              <figure class:list={[i % 2 === 1 && 'md:order-last']}>
                 <Image
                   src={item.data.image}
                   alt={item.data.imageAlt}
                   width={1440}
                   widths={[640, 960, 1440, 1920]}
-                  sizes={i === 0 ? '(min-width: 768px) 660px, 100vw' : '(min-width: 768px) 540px, 100vw'}
-                  class:list={[
-                    'w-full rounded-2xl bg-surface object-cover',
-                    i === 0 ? 'aspect-[3/2]' : 'aspect-[4/3]',
-                  ]}
+                  sizes="(min-width: 1152px) 660px, (min-width: 768px) 60vw, 100vw"
+                  class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover"
                 />
                 {item.data.caption && <figcaption class="mt-2 text-sm text-muted">{item.data.caption}</figcaption>}
               </figure>
-              <div class:list={['mt-5', i === 0 && 'md:mt-0 md:pb-8']}>
+              <div class="mt-6 md:mt-0">
                 {item.data.draft && <p class="eyebrow mb-2">Draft</p>}
                 <h2 class="text-2xl font-medium tracking-tight sm:text-3xl">{item.data.title}</h2>
                 <div class="prose-site mt-3 prose-p:my-3">

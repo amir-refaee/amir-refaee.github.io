@@ -13,6 +13,8 @@ import ridge from '../assets/photos/ridge.jpeg';
 const notes = (await getNotes()).slice(0, 4);
 const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 const outside = (await getOutside()).slice(0, 3);
+// Three or more cards get a mosaic with a large first tile; fewer sit side by side.
+const mosaic = outside.length >= 3;
 ---
 
 <BaseLayout>
@@ -72,13 +74,13 @@ const outside = (await getOutside()).slice(0, 3);
     outside.length > 0 && (
       <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
         <SectionHeading title="Outside work" href="/outside/" linkLabel="More" />
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class:list={['grid gap-4', mosaic ? 'sm:grid-cols-3' : 'sm:grid-cols-2']}>
           {outside.map((item, i) => (
             <a
               href="/outside/"
               class:list={[
                 'group relative block overflow-hidden rounded-2xl bg-surface',
-                i === 0 ? 'aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto' : 'aspect-[4/3]',
+                mosaic && i === 0 ? 'aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto' : 'aspect-[4/3]',
               ]}
             >
               <Image
@@ -86,7 +88,7 @@ const outside = (await getOutside()).slice(0, 3);
                 alt={item.data.imageAlt}
                 width={1280}
                 widths={[480, 800, 1280]}
-                sizes={i === 0 ? '(min-width: 640px) 66vw, 100vw' : '(min-width: 640px) 33vw, 100vw'}
+                sizes={mosaic && i > 0 ? '(min-width: 640px) 33vw, 100vw' : '(min-width: 640px) 66vw, 100vw'}
                 class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div class="absolute inset-0 bg-linear-to-t from-[#0c110e]/70 via-transparent to-transparent" />

@@ -9,7 +9,7 @@ export const site = {
   tagline: 'Machine learning engineer with a physics background, curious about how agents learn and decide.',
   // The "About" paragraphs on the home page. First draft: rewrite in your own voice.
   intro: [
-    "I'm Amir. I studied Engineering Physics at UBC and have spent my career in machine learning, mostly computer vision, from research on photoacoustic imaging to applied work at the Vector Institute and Amazon.",
+    "I'm Amir, a machine learning engineer in Vancouver. I studied Engineering Physics at UBC, did research on photoacoustic imaging in UBC's Robotics and Control Lab, and have since worked at the Vector Institute, Amazon, and now RailtownAI.",
     "These days the part I enjoy most is the theory underneath the tools: how agents form beliefs, plan, and act under uncertainty. I write short notes on the papers I read so I actually understand them.",
     'Work is one part of my life, not the whole of it. The rest is under Outside.',
   ],

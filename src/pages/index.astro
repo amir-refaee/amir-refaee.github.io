@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from '../components/Icon.astro';
 import NoteList from '../components/NoteList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { site } from '../data/site';
-import { roles } from '../data/work';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getNotes, getOutside, getProjects } from '../lib/content';
 import profile from '../assets/profile.png';
@@ -14,7 +14,6 @@ import ridge from '../assets/photos/ridge.jpeg';
 const notes = (await getNotes()).slice(0, 4);
 const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 const outside = (await getOutside()).slice(0, 3);
-const previously = [...new Set(roles.filter((r) => !r.draft).map((r) => r.org))];
 ---
 
 <BaseLayout>
@@ -55,11 +54,14 @@ const previously = [...new Set(roles.filter((r) => !r.draft).map((r) => r.org))]
       <div class="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft">
         {site.intro.map((paragraph) => <p>{paragraph}</p>)}
       </div>
-      <p class="mt-8 text-sm text-muted">
-        Previously: {previously.join(' · ')}.
-        <a href="/work/" class="link ml-1">Work &amp; publications</a>
-      </p>
-      <SocialLinks class="mt-6" />
+      <SocialLinks class="mt-8" />
+      <a
+        href="/work/"
+        class="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-moss hover:text-moss-strong"
+      >
+        Work, publications &amp; education
+        <Icon name="arrowRight" class="size-4 transition-transform group-hover:translate-x-0.5" />
+      </a>
     </div>
   </section>
 

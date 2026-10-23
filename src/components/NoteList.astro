@@ -1,0 +1,41 @@
+---
+import { formatDate, type Note } from '../lib/content';
+import Icon from './Icon.astro';
+
+type Props = { notes: Note[] };
+const { notes } = Astro.props;
+---
+
+{
+  notes.length === 0 ? (
+    <p class="rounded-2xl border border-dashed border-line px-6 py-10 text-center text-muted">
+      Nothing published yet. Notes on the papers I'm reading will land here.
+    </p>
+  ) : (
+    <ul class="divide-y divide-line border-y border-line">
+      {notes.map((note) => (
+        <li>
+          <a
+            href={`/notes/${note.id}/`}
+            class="group grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[8rem_1fr_auto] sm:items-baseline"
+          >
+            <time datetime={note.data.date.toISOString()} class="text-sm text-muted tabular-nums">
+              {formatDate(note.data.date)}
+            </time>
+            <div>
+              <h3 class="text-xl font-medium tracking-tight text-ink transition-colors group-hover:text-moss">
+                {note.data.draft && <span class="eyebrow mr-2 align-middle font-sans">Draft</span>}
+                {note.data.title}
+              </h3>
+              <p class="mt-1.5 max-w-2xl text-muted">{note.data.description}</p>
+            </div>
+            <Icon
+              name="arrowRight"
+              class="hidden size-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-moss sm:block"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

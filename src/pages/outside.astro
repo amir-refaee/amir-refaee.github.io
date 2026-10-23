@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOutside } from '../lib/content';
+
+const items = await Promise.all(
+  (await getOutside()).map(async (item) => ({ item, Content: (await render(item)).Content })),
+);
+---
+
+<BaseLayout title="Outside work" description="The parts of life that aren't machine learning.">
+  <PageHeader eyebrow="Outside" title="Away from the screen.">
+    <p>Work is one part of life. These are some of the others.</p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    {
+      items.length === 0 ? (
+        <p class="rounded-2xl border border-dashed border-line px-6 py-10 text-center text-muted">More here soon.</p>
+      ) : (
+        <div class="grid gap-x-8 gap-y-16 md:grid-cols-2">
+          {items.map(({ item, Content }, i) => (
+            <article class:list={[i === 0 && 'md:col-span-2 md:grid md:grid-cols-[3fr_2fr] md:items-end md:gap-10']}>
+              <figure>
+                <Image
+                  src={item.data.image}
+                  alt={item.data.imageAlt}
+                  width={1440}
+                  widths={[640, 960, 1440, 1920]}
+                  sizes={i === 0 ? '(min-width: 768px) 660px, 100vw' : '(min-width: 768px) 540px, 100vw'}
+                  class:list={[
+                    'w-full rounded-2xl bg-surface object-cover',
+                    i === 0 ? 'aspect-[3/2]' : 'aspect-[4/3]',
+                  ]}
+                />
+                {item.data.caption && <figcaption class="mt-2 text-sm text-muted">{item.data.caption}</figcaption>}
+              </figure>
+              <div class:list={['mt-5', i === 0 && 'md:mt-0 md:pb-8']}>
+                {item.data.draft && <p class="eyebrow mb-2">Draft</p>}
+                <h2 class="text-2xl font-medium tracking-tight sm:text-3xl">{item.data.title}</h2>
+                <div class="prose-site mt-3 prose-p:my-3">
+                  <Content />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

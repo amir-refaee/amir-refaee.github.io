@@ -1,0 +1,94 @@
+---
+import Icon from '../components/Icon.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+import { education, publications, roles } from '../data/work';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const visibleRoles = roles.filter((role) => import.meta.env.DEV || !role.draft);
+const rowClass = 'grid gap-x-10 gap-y-1 py-6 sm:grid-cols-[11rem_1fr]';
+---
+
+<BaseLayout title="Work" description="Experience, publications, and education.">
+  <PageHeader eyebrow="Work" title="The short version.">
+    <p>
+      Where I've worked and what I've published. The longer version is on{' '}
+      <a href={site.links.linkedin} class="link" target="_blank" rel="noopener">LinkedIn</a>.
+    </p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-6xl space-y-20 px-4 sm:px-6">
+    <section>
+      <h2 class="mb-4 text-2xl font-medium tracking-tight sm:text-3xl">Experience</h2>
+      <ol class="divide-y divide-line border-y border-line">
+        {
+          visibleRoles.map((role) => (
+            <li class={rowClass}>
+              <p class="text-sm text-muted tabular-nums sm:pt-1">
+                {role.start} – {role.end}
+              </p>
+              <div>
+                <h3 class="text-xl font-medium tracking-tight">
+                  {role.draft && <span class="eyebrow mr-2 align-middle font-sans">Draft</span>}
+                  {role.title}
+                </h3>
+                <p class="mt-0.5 text-ink-soft">{role.org}</p>
+                {role.summary && <p class="mt-2 max-w-2xl text-muted">{role.summary}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section>
+      <div class="mb-4 flex items-end justify-between gap-4">
+        <h2 class="text-2xl font-medium tracking-tight sm:text-3xl">Publications</h2>
+        <a
+          href={site.links.scholar}
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-moss hover:text-moss-strong"
+          target="_blank"
+          rel="noopener"
+        >
+          Google Scholar <Icon name="arrowUpRight" />
+        </a>
+      </div>
+      <ol class="divide-y divide-line border-y border-line">
+        {
+          publications.map((pub) => (
+            <li class={rowClass}>
+              <p class="text-sm text-muted tabular-nums sm:pt-1">{pub.year}</p>
+              <div>
+                <a href={pub.url} class="group" target="_blank" rel="noopener">
+                  <h3 class="text-lg leading-snug font-medium tracking-tight transition-colors group-hover:text-moss">
+                    {pub.title}
+                    <Icon name="arrowUpRight" class="ml-1 inline size-4 align-baseline text-muted" />
+                  </h3>
+                </a>
+                <p class="mt-1 text-muted italic">{pub.venue}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-2xl font-medium tracking-tight sm:text-3xl">Education</h2>
+      <ol class="divide-y divide-line border-y border-line">
+        {
+          education.map((item) => (
+            <li class={rowClass}>
+              <p class="text-sm text-muted tabular-nums sm:pt-1">{item.detail.match(/\d{4}/)?.[0]}</p>
+              <div>
+                <h3 class="text-xl font-medium tracking-tight">{item.title}</h3>
+                <p class="mt-0.5 text-ink-soft">{item.org}</p>
+                {!/^\d{4}$/.test(item.detail) && <p class="mt-2 text-muted">{item.detail}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</BaseLayout>

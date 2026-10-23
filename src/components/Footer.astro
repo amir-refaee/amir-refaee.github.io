@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+import SocialLinks from './SocialLinks.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="mt-24 border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto] md:items-end">
+    <div>
+      <p class="font-display text-2xl font-medium tracking-tight">Say hello.</p>
+      <p class="mt-2 max-w-md text-muted">
+        Happy to talk about papers, half-formed ideas, or anything else on this site.
+      </p>
+      <SocialLinks class="mt-5" showRss />
+    </div>
+    <p class="text-sm text-muted">&copy; {year} {site.name}</p>
+  </div>
+</footer>

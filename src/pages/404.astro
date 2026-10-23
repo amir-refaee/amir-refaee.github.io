@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import trail from '../assets/photos/trail.jpeg';
+---
+
+<BaseLayout title="Page not found">
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-12 sm:px-6 md:grid-cols-2 md:pt-20">
+    <div>
+      <p class="eyebrow">404</p>
+      <h1 class="mt-3 text-5xl font-medium tracking-tight sm:text-6xl">Off the trail.</h1>
+      <p class="mt-5 max-w-md text-lg text-muted">This page doesn't exist, or it moved when the site was rebuilt.</p>
+      <a
+        href="/"
+        class="mt-8 inline-flex rounded-full bg-moss px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-moss-strong"
+        >Back to the start</a
+      >
+    </div>
+    <Image
+      src={trail}
+      alt="A narrow trail running along a green ridge through dense forest."
+      width={1200}
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 768px) 540px, 100vw"
+      class="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
+    />
+  </section>
+</BaseLayout>

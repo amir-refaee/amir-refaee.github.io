@@ -1,0 +1,88 @@
+---
+import { nav, site } from '../data/site';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="sticky top-0 z-40 border-b border-transparent bg-paper/85 backdrop-blur-md transition-colors [&.is-scrolled]:border-line" data-header>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6 sm:py-4">
+    <a href="/" class="group flex items-center gap-2.5 font-display text-lg font-medium tracking-tight text-ink sm:text-xl">
+      <svg viewBox="0 0 32 32" class="size-7 shrink-0 text-moss transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="currentColor" />
+        <path d="M5 23.5 12.5 12l4.5 7 3-4 7 8.5Z" fill="var(--paper)" />
+      </svg>
+      {site.name}
+    </a>
+
+    <div class="flex items-center gap-1 sm:order-last">
+      <nav aria-label="Main" class="hidden sm:block">
+        <ul class="flex items-center gap-1">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class="rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <button
+        type="button"
+        data-theme-toggle
+        class="ml-1 grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-ink"
+        aria-label="Switch to dark theme"
+      >
+        <Icon name="moon" class="size-[18px] dark:hidden" />
+        <Icon name="sun" class="hidden size-[18px] dark:block" />
+      </button>
+    </div>
+
+    <nav aria-label="Main" class="-mx-3 w-full sm:hidden">
+      <ul class="flex items-center justify-between">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="block rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const sync = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    toggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  sync();
+  toggle?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    sync();
+  });
+</script>

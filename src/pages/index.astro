@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import NoteList from '../components/NoteList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { site } from '../data/site';
+import { roles } from '../data/work';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getNotes, getOutside, getProjects } from '../lib/content';
+import profile from '../assets/profile.png';
+import ridge from '../assets/photos/ridge.jpeg';
+
+const notes = (await getNotes()).slice(0, 4);
+const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const outside = (await getOutside()).slice(0, 3);
+const previously = [...new Set(roles.filter((r) => !r.draft).map((r) => r.org))];
+---
+
+<BaseLayout>
+  <section class="mx-auto max-w-6xl px-4 pt-2 sm:px-6 sm:pt-4">
+    <div class="relative isolate h-[68svh] max-h-[760px] min-h-[460px] overflow-hidden rounded-[1.75rem] bg-surface sm:h-[78svh]">
+      <Image
+        src={ridge}
+        alt="A lone hiker on a rock outcrop above layered, forested mountains in golden-hour haze."
+        width={1920}
+        widths={[640, 960, 1280, 1920, 2560]}
+        sizes="(min-width: 1152px) 1104px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 -z-10 size-full object-cover object-[64%_50%]"
+      />
+      <div class="absolute inset-0 -z-10 bg-linear-to-t from-[#0c110e]/80 via-[#0c110e]/20 via-55% to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 p-6 text-[#f5f1e8] sm:p-10 lg:p-14">
+        <h1 class="text-5xl font-medium tracking-tight sm:text-7xl lg:text-8xl">{site.name}</h1>
+        <p class="mt-4 max-w-xl text-lg leading-snug text-[#f5f1e8]/85 sm:text-xl">{site.tagline}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
+    <div class="md:pt-2">
+      <Image
+        src={profile}
+        alt="Amir smiling in front of a marina and city skyline on a sunny day."
+        width={900}
+        widths={[400, 640, 900]}
+        sizes="(min-width: 768px) 420px, 100vw"
+        class="aspect-[4/5] w-full max-w-sm rounded-[1.5rem] object-cover object-[52%_30%]"
+      />
+    </div>
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 class="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">Hi, I'm Amir.</h2>
+      <div class="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft">
+        {site.intro.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <p class="mt-8 text-sm text-muted">
+        Previously: {previously.join(' · ')}.
+        <a href="/work/" class="link ml-1">Work &amp; publications</a>
+      </p>
+      <SocialLinks class="mt-6" />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeading title="Notes" href="/notes/" linkLabel="All notes" />
+    <NoteList notes={notes} />
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
+    <SectionHeading title="Selected projects" href="/projects/" linkLabel="All projects" />
+    <div class="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  {
+    outside.length > 0 && (
+      <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
+        <SectionHeading title="Outside work" href="/outside/" linkLabel="More" />
+        <div class="grid gap-4 sm:grid-cols-3">
+          {outside.map((item, i) => (
+            <a
+              href="/outside/"
+              class:list={[
+                'group relative block overflow-hidden rounded-2xl bg-surface',
+                i === 0 ? 'aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto' : 'aspect-[4/3]',
+              ]}
+            >
+              <Image
+                src={item.data.image}
+                alt={item.data.imageAlt}
+                width={1280}
+                widths={[480, 800, 1280]}
+                sizes={i === 0 ? '(min-width: 640px) 66vw, 100vw' : '(min-width: 640px) 33vw, 100vw'}
+                class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <div class="absolute inset-0 bg-linear-to-t from-[#0c110e]/70 via-transparent to-transparent" />
+              <p class="absolute bottom-0 left-0 p-5 font-display text-lg font-medium text-[#f5f1e8] sm:text-xl">
+                {item.data.title}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../lib/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Selected projects in computer vision, medical imaging, and reinforcement learning.">
+  <PageHeader eyebrow="Projects" title="Things I've built.">
+    <p>
+      A mix of research and side projects, mostly computer vision, medical imaging, and reinforcement learning. More code
+      lives on <a href={site.links.github} class="link" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+  </PageHeader>
+  <div class="mx-auto grid max-w-6xl gap-x-8 gap-y-16 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</BaseLayout>

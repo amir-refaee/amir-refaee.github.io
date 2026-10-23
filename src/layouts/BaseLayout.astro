@@ -4,14 +4,14 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { site } from '../data/site';
-import ridge from '../assets/photos/ridge.jpeg';
+import peaks from '../assets/photos/peaks.jpg';
 
 type Props = { title?: string; description?: string };
 
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = await getImage({ src: ridge, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const ogImage = await getImage({ src: peaks, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 ---
 
 <!doctype html>

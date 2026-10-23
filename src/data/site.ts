@@ -15,7 +15,7 @@ export const site = {
   ],
   email: { user: 'amirh.refaee', domain: 'gmail.com' },
   links: {
-    github: 'https://github.com/amir-refaee',
+    github: 'https://github.com/amir-r25',
     linkedin: 'https://www.linkedin.com/in/amir-refaee/',
     scholar: 'https://scholar.google.ca/citations?user=2RPeQfAAAAAJ&hl=en',
   },

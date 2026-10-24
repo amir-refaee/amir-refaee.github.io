@@ -17,7 +17,7 @@ export const roles: Role[] = [
     start: 'Oct 2024',
     end: 'Present',
     summary:
-      'Co-founder and maintainer of Railtracks, an open-source Python framework for agentic AI applications and multi-agent workflows. Built its core APIs for agent orchestration, tool use, RAG, multimodal inputs, and observability, plus evaluation harnesses with LLM-as-a-judge pipelines. Machine Learning Engineer until Oct 2025.',
+      'Founding engineer and maintainer of Railtracks, an open-source Python framework for agentic AI applications and multi-agent workflows. Built its core APIs for agent orchestration, tool use, RAG, multimodal inputs, and observability, plus evaluation harnesses with LLM-as-a-judge pipelines. Machine Learning Engineer until Oct 2025.',
     link: { label: 'Railtracks on GitHub', href: 'https://github.com/RailtownAI/railtracks' },
   },
   {

@@ -2,7 +2,7 @@
 
 export const current = {
   name: 'Railtracks',
-  role: 'Co-founder and maintainer',
+  role: 'Founding engineer and maintainer',
   summary:
     'An open-source Python framework for building your own agents and agent harnesses. The tool-calling loop, tools and MCP servers, context, permission and budget controls, and a replayable record of every run are all plain Python objects you assemble yourself.',
   highlights: [

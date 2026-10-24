@@ -12,6 +12,7 @@
   --paper: #f5f1e8;
   --surface: #ece6d9;
   --figure: #fbfaf6;
+  --code-bg: #fbfaf6;
   --ink: #1d231f;
   --ink-soft: #3a423c;
   --muted: #5f675d;
@@ -27,6 +28,7 @@
   --paper: #111512;
   --surface: #192019;
   --figure: #e9e6dd;
+  --code-bg: #0c100d;
   --ink: #ebe6da;
   --ink-soft: #cdc8bb;
   --muted: #9aa294;
@@ -42,6 +44,7 @@
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-figure: var(--figure);
+  --color-code: var(--code-bg);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
@@ -140,11 +143,15 @@
   }
 }
 
-/* Shiki dual themes: follow the site theme, not the OS. */
+/* Shiki dual themes: follow the site theme, not the OS. Only the block gets a
+   background; the spans inherit --shiki-dark-bg too, so they must not use it. */
+[data-theme='dark'] .astro-code {
+  background-color: var(--shiki-dark-bg) !important;
+}
+
 [data-theme='dark'] .astro-code,
 [data-theme='dark'] .astro-code span {
   color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

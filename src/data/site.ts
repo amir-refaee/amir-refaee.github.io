@@ -4,14 +4,14 @@ export const site = {
   name: 'Amir Refaee',
   title: 'Amir Refaee',
   description:
-    'Machine learning engineer with a physics background. Notes on papers, a few projects, and life outside work.',
+    'Senior machine learning engineer in Vancouver and co-founder of Railtracks, an open-source Python framework for building LLM agents.',
   // Shown over the hero photo on the home page.
-  tagline: 'Machine learning engineer with a physics background, curious about how agents learn and decide.',
-  // The "About" paragraphs on the home page. First draft: rewrite in your own voice.
+  tagline: 'Senior machine learning engineer and co-founder of Railtracks, an open-source framework for building LLM agents.',
+  // The "About" paragraphs on the home page.
   intro: [
-    "I'm Amir, a machine learning engineer in Vancouver. I studied Engineering Physics at UBC, did research on photoacoustic imaging in UBC's Robotics and Control Lab, and have since worked at the Vector Institute, Amazon, and now RailtownAI.",
-    "These days the part I enjoy most is the theory underneath the tools: how agents form beliefs, plan, and act under uncertainty. I write short notes on the papers I read so I actually understand them.",
-    'Work is one part of my life, not the whole of it. The rest is under Outside.',
+    "I'm a senior machine learning engineer at RailtownAI in Vancouver, where I co-founded and maintain Railtracks, an open-source Python framework for building agents and multi-agent workflows.",
+    'My work sits between research and engineering: designing the APIs developers use for agent orchestration, tool use, RAG, and observability, and building evaluation harnesses that measure task success, tool-use accuracy, cost, and reasoning behaviour.',
+    "Before that I worked on computer vision and reinforcement learning at the Vector Institute and Amazon, and on photoacoustic imaging research at UBC, where I studied Engineering Physics.",
   ],
   email: { user: 'amirh.refaee', domain: 'gmail.com' },
   links: {

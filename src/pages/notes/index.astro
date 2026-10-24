@@ -8,12 +8,9 @@ import { getNotes } from '../../lib/content';
 const notes = await getNotes();
 ---
 
-<BaseLayout title="Notes" description="Short write-ups on papers and ideas, mostly agent theory and reinforcement learning.">
-  <PageHeader eyebrow="Notes" title="Reading, slowly.">
-    <p>
-      Short write-ups on papers and ideas I'm working through, mostly agent theory and reinforcement learning. Written
-      to understand, not to be exhaustive.
-    </p>
+<BaseLayout title="Notes" description="Write-ups on papers about agents, reasoning, and evaluation.">
+  <PageHeader title="Notes">
+    <p>Write-ups on papers I'm reading, mostly agents, reasoning, and evaluation.</p>
     <a href="/rss.xml" class="link mt-4 inline-flex items-center gap-1.5 text-base">
       <Icon name="rss" /> Subscribe via RSS
     </a>

@@ -5,4 +5,4 @@ imageAlt: View from a forested mountain trail down to the ocean and islands far 
 order: 1
 ---
 
-There's a lot of British Columbia to explore, and the mountains are where I go to get away from a screen.
+Hiking the trails and peaks around Vancouver and across British Columbia.

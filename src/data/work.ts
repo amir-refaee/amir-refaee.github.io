@@ -78,7 +78,7 @@ export const publications: Publication[] = [
   {
     title:
       'An end-to-end system for automatic characterization of Iba1 immunopositive microglia in whole slide imaging',
-    authors: 'Alexander D. Kyriazis*, Shariar Noroozizadeh*, Amir Refaee*, Woongcheol Choi*, Lap-Tak Chu*, et al.',
+    authors: 'Alexander D. Kyriazis*, Shahriar Noroozizadeh*, Amir Refaee*, Woongcheol Choi*, Lap-Tak Chu*, et al.',
     venue: 'Neuroinformatics',
     year: 2018,
     url: 'https://link.springer.com/article/10.1007/s12021-018-9405-x',

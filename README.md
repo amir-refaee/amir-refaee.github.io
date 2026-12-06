@@ -39,4 +39,6 @@ Copy a file in `src/content/projects/`. The `summary` is the one-liner people se
 
 Import the repo at [vercel.com/new](https://vercel.com/new). Vercel detects Astro automatically, so the defaults are right (build `npm run build`, output `dist`). Every pushed branch gets a preview URL, and `main` goes to production.
 
-Canonical URLs and the sitemap use the Vercel domain on Vercel and `amir-refaee.github.io` everywhere else. Set a `SITE_URL` environment variable to override both, for example after adding a custom domain.
+### Site URL
+
+Canonical URLs and the sitemap use `https://amir-refaee.github.io` on both hosts. To change it, for example after adding a custom domain, set `SITE_URL` in both places: as a GitHub Actions repository variable (**Settings → Secrets and variables → Actions → Variables**) and as a Vercel environment variable.

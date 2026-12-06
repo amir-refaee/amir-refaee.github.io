@@ -11,6 +11,19 @@ const outside = (await getOutside()).slice(0, 2);
 ---
 
 <BaseLayout>
+  <script is:inline>
+    // Section links from the old one-page site.
+    (() => {
+      const moved = {
+        '#projects': '/projects/',
+        '#work': '/work/',
+        '#publications': '/work/#publications',
+        '#school': '/work/#education',
+      };
+      const page = moved[location.hash];
+      if (page) location.replace(page);
+    })();
+  </script>
   <div class="mx-auto max-w-4xl space-y-12 px-4 pt-2 sm:px-6">
     <section class="relative isolate h-[54svh] max-h-[500px] min-h-[340px] overflow-hidden rounded-2xl bg-surface">
       <Image

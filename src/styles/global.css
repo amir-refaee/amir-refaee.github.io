@@ -52,7 +52,12 @@
 @layer base {
   html {
     @apply bg-paper text-ink antialiased;
-    scroll-padding-top: 5rem;
+    /* Clears the sticky header, which wraps to two lines on phones. */
+    scroll-padding-top: 7rem;
+
+    @variant sm {
+      scroll-padding-top: 5rem;
+    }
   }
 
   body {

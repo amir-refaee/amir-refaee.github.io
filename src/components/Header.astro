@@ -57,8 +57,13 @@ const isActive = (href: string) => path.startsWith(href);
   const sync = () => {
     const dark = document.documentElement.dataset.theme === 'dark';
     toggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    // Match the browser bar to the page, whichever theme-color tag is active.
+    const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => (meta.content = paper));
   };
   sync();
+  // BaseLayout's listener was added first, so the theme is already updated when this runs.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
   toggle?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;

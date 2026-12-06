@@ -1,0 +1,40 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+type Props = { class?: string };
+const { class: className = '' } = Astro.props;
+
+const linkClass =
+  'inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm text-ink-soft transition-colors hover:border-moss hover:text-moss';
+---
+
+<ul id="contact" class:list={['flex flex-wrap gap-2', className]}>
+  <li>
+    <a href={site.links.github} class={linkClass} rel="me noopener" target="_blank">
+      <Icon name="github" class="size-3.5" />GitHub
+    </a>
+  </li>
+  <li>
+    <a href={site.links.linkedin} class={linkClass} rel="me noopener" target="_blank">
+      <Icon name="linkedin" class="size-3.5" />LinkedIn
+    </a>
+  </li>
+  <li>
+    <a href={site.links.scholar} class={linkClass} rel="noopener" target="_blank">
+      <Icon name="scholar" class="size-3.5" />Scholar
+    </a>
+  </li>
+  <li>
+    {/* Readable without a mail app; the real mailto: is assembled in the browser to slow down scrapers. */}
+    <a href="/#contact" class={linkClass} data-email-user={site.email.user} data-email-domain={site.email.domain}>
+      <Icon name="mail" class="size-3.5" /><span class="sr-only">Email: </span>{site.email.user} [at] {site.email.domain}
+    </a>
+  </li>
+</ul>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-email-user]').forEach((a) => {
+    a.href = `mailto:${a.dataset.emailUser}@${a.dataset.emailDomain}`;
+  });
+</script>

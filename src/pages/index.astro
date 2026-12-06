@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import SocialLinks from '../components/SocialLinks.astro';
+import { Content as About } from '../content/about.md';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOutside } from '../lib/content';
+import peaks from '../assets/photos/peaks.jpg';
+
+const outside = (await getOutside()).slice(0, 2);
+---
+
+<BaseLayout>
+  <script is:inline>
+    // Section links from the old one-page site.
+    (() => {
+      const moved = {
+        '#projects': '/projects/',
+        '#work': '/work/',
+        '#publications': '/work/#publications',
+        '#school': '/work/#education',
+      };
+      const page = moved[location.hash];
+      if (page) location.replace(page);
+    })();
+  </script>
+  <div class="mx-auto max-w-4xl space-y-12 px-4 pt-2 sm:px-6">
+    <section class="relative isolate h-[54svh] max-h-[500px] min-h-[340px] overflow-hidden rounded-2xl bg-surface">
+      <Image
+        src={peaks}
+        alt="Twin granite peaks rising above forested ridges, with snow-capped mountains behind them under a clear blue sky."
+        width={1920}
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 896px) 848px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 -z-10 size-full object-cover object-[56%_50%]"
+      />
+      <div class="absolute inset-0 -z-10 bg-linear-to-t from-[#0c110e]/80 via-[#0c110e]/20 via-55% to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 p-6 text-[#f5f1e8] sm:p-8">
+        <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{site.name}</h1>
+        <p class="mt-2 text-lg text-[#f5f1e8]/85">{site.tagline}</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="prose-site prose-lg">
+        <About />
+      </div>
+      <SocialLinks class="mt-7" />
+    </section>
+
+    <section class="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Outside work">
+      {
+        outside.map((item) => (
+          <a href="/outside/" class="group relative block aspect-square overflow-hidden rounded-2xl bg-surface sm:aspect-[16/10]">
+            <Image
+              src={item.data.image}
+              alt={item.data.imageAlt}
+              width={960}
+              widths={[320, 480, 640, 960]}
+              sizes="(min-width: 896px) 416px, 50vw"
+              class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <div class="absolute inset-0 bg-linear-to-t from-[#0c110e]/75 via-[#0c110e]/10 to-transparent" />
+            <p class="absolute inset-x-0 bottom-0 p-4 text-sm font-medium text-[#f5f1e8] sm:p-5 sm:text-base">
+              {item.data.title}
+            </p>
+          </a>
+        ))
+      }
+    </section>
+  </div>
+</BaseLayout>

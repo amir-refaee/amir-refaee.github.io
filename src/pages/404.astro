@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import gully from '../assets/photos/alpine-gully.jpg';
+---
+
+<BaseLayout title="Page not found">
+  <section class="mx-auto grid max-w-4xl items-center gap-10 px-4 pt-12 sm:px-6 md:grid-cols-2 md:pt-20">
+    <div>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Page not found</h1>
+      <p class="mt-4 max-w-md text-muted">This page doesn't exist, or it moved when the site was rebuilt.</p>
+      <a
+        href="/"
+        class="mt-8 inline-flex rounded-full bg-moss px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-moss-strong"
+        >Back to home</a
+      >
+    </div>
+    <Image
+      src={gully}
+      alt="A rocky alpine gully lined with moss, heather, and evergreens."
+      width={1200}
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 768px) 540px, 100vw"
+      class="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
+    />
+  </section>
+</BaseLayout>

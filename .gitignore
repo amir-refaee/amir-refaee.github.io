@@ -1,0 +1,26 @@
+# build output
+dist/
+.astro/
+.vercel/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# private files kept next to the repo, never committed
+resume-private.pdf
+Amir-Refaee-resume.pdf
+delete.md
+
+# original photos (converted copies live in src/assets/photos)
+*.heic
+*.HEIC

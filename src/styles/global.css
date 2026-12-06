@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@import '@fontsource-variable/inter';
+
+/*
+ * Palette: warm linen paper, forest ink, and moss.
+ * Every colour is a token here; components only use the Tailwind names below.
+ */
+:root {
+  --paper: #f5f1e8;
+  --surface: #ece6d9;
+  --figure: #fbfaf6;
+  --ink: #1d231f;
+  --ink-soft: #3a423c;
+  --muted: #5f675d;
+  --line: #d8d0bf;
+  --moss: #3d6a4c;
+  --moss-strong: #2c5139;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #111512;
+  --surface: #192019;
+  --figure: #e9e6dd;
+  --ink: #ebe6da;
+  --ink-soft: #cdc8bb;
+  --muted: #9aa294;
+  --line: #2b332c;
+  --moss: #93bb9c;
+  --moss-strong: #b3d3b9;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-figure: var(--figure);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-moss: var(--moss);
+  --color-moss-strong: var(--moss-strong);
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased;
+    /* Clears the sticky header, which wraps to two lines on phones. */
+    scroll-padding-top: 7rem;
+
+    @variant sm {
+      scroll-padding-top: 5rem;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--moss) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--moss);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .link {
+    @apply text-moss underline decoration-moss/30 decoration-1 underline-offset-[5px] transition-colors hover:decoration-moss;
+  }
+
+  /* Text that comes from Markdown files. */
+  .prose-site {
+    @apply prose max-w-none;
+    --tw-prose-body: var(--ink-soft);
+    --tw-prose-headings: var(--ink);
+    --tw-prose-links: var(--moss);
+    --tw-prose-bold: var(--ink);
+    --tw-prose-bullets: var(--muted);
+    --tw-prose-counters: var(--muted);
+  }
+
+  .prose-site :where(a) {
+    @apply decoration-moss/30 underline-offset-4 hover:decoration-moss;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

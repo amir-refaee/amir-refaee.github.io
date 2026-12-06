@@ -1,0 +1,28 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import ProjectList from '../components/ProjectList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../lib/content';
+
+const projects = await getProjects();
+const current = projects.filter((project) => project.data.current);
+const earlier = projects.filter((project) => !project.data.current);
+---
+
+<BaseLayout
+  title="Projects"
+  description="Railtracks, an open-source framework for building agents, and earlier projects in computer vision, medical imaging, and reinforcement learning."
+>
+  <PageHeader title="Projects" />
+
+  <div class="mx-auto max-w-4xl space-y-14 px-4 sm:px-6">
+    <section>
+      <h2 class="mb-4 text-xl font-semibold tracking-tight">Now</h2>
+      <ProjectList projects={current} />
+    </section>
+    <section>
+      <h2 class="mb-4 text-xl font-semibold tracking-tight">Earlier</h2>
+      <ProjectList projects={earlier} />
+    </section>
+  </div>
+</BaseLayout>

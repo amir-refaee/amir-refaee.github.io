@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import PageHeader from '../components/PageHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOutside } from '../lib/content';
+
+const items = await Promise.all(
+  (await getOutside()).map(async (item) => ({ ...item.data, Content: (await render(item)).Content })),
+);
+---
+
+<BaseLayout title="Outside work" description="Exploring the mountains of British Columbia, and cycling.">
+  <PageHeader title="Outside work" />
+
+  <div class="mx-auto max-w-4xl space-y-14 px-4 sm:px-6">
+    {
+      items.map(({ title, image, imageAlt, Content }, i) => (
+        <article
+          class:list={[
+            'md:grid md:items-center md:gap-10',
+            i % 2 === 1 ? 'md:grid-cols-[2fr_3fr]' : 'md:grid-cols-[3fr_2fr]',
+          ]}
+        >
+          {/* Alternate photo left / photo right down the page. */}
+          <Image
+            src={image}
+            alt={imageAlt}
+            width={1440}
+            widths={[640, 960, 1440]}
+            sizes="(min-width: 896px) 485px, (min-width: 768px) 60vw, 100vw"
+            class:list={['aspect-[3/2] w-full rounded-2xl bg-surface object-cover', i % 2 === 1 && 'md:order-last']}
+          />
+          <div class="mt-5 md:mt-0">
+            <h2 class="text-xl font-semibold tracking-tight">{title}</h2>
+            <div class="prose-site mt-2 prose-p:my-2">
+              <Content />
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

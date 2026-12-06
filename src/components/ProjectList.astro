@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import type { Project } from '../lib/content';
+import Icon from './Icon.astro';
+
+type Props = { projects: Project[] };
+
+const rows = await Promise.all(
+  Astro.props.projects.map(async (project) => ({
+    ...project.data,
+    hasBody: Boolean(project.body?.trim()),
+    Content: (await render(project)).Content,
+  })),
+);
+---
+
+<div class="divide-y divide-line border-y border-line">
+  {
+    rows.map(({ title, summary, image, imageAlt, links, hasBody, Content }) => (
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+          <div>
+            <h3 class="text-lg font-semibold tracking-tight transition-colors group-hover:text-moss">
+              {title}
+            </h3>
+            <p class="mt-1 text-muted">{summary}</p>
+          </div>
+          <Icon name="chevronDown" class="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" />
+        </summary>
+
+        <div class="space-y-5 pb-7">
+          {hasBody && (
+            <div class="prose-site prose-p:my-3 prose-ul:my-3 prose-li:my-1">
+              <Content />
+            </div>
+          )}
+          {image && (
+            <div class="flex justify-center rounded-xl border border-line bg-figure p-5">
+              {/* Animated GIFs are served as-is so they keep moving. */}
+              {image.format === 'gif' ? (
+                <img
+                  src={image.src}
+                  width={image.width}
+                  height={image.height}
+                  alt={imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  class="max-h-80 w-auto rounded-md object-contain"
+                />
+              ) : (
+                <Image
+                  src={image}
+                  alt={imageAlt}
+                  width={Math.min(image.width, 1600)}
+                  widths={[480, 800, 1200, 1600]}
+                  sizes={`(min-width: 896px) ${Math.min(image.width, 800)}px, 100vw`}
+                  style={`max-width: min(100%, ${image.width}px)`}
+                  class="max-h-96 w-auto object-contain mix-blend-multiply"
+                />
+              )}
+            </div>
+          )}
+          {links.length > 0 && (
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
+              {links.map((link) => (
+                <a
+                  href={link.url}
+                  class="inline-flex items-center gap-1 text-sm font-medium text-moss hover:text-moss-strong"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {link.label}
+                  <Icon name="arrowUpRight" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </details>
+    ))
+  }
+</div>

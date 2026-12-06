@@ -11,4 +11,4 @@ links:
 order: 2
 ---
 
-An implementation of the dilated-convolution architecture from Sridhar et al.
+An implementation of the dilated-convolution architecture from Sridhar et al. The diagram is Figure 1 of [their paper](https://www.nature.com/articles/s41746-020-0291-x), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

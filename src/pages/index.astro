@@ -1,125 +1,61 @@
 ---
 import { Image } from 'astro:assets';
-import FeaturedWork from '../components/FeaturedWork.astro';
-import Icon from '../components/Icon.astro';
-import NoteList from '../components/NoteList.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import Skills from '../components/Skills.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import { Content as About } from '../content/about.md';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getNotes, getOutside, getProjects } from '../lib/content';
+import { getOutside } from '../lib/content';
 import peaks from '../assets/photos/peaks.jpg';
 
-const notes = (await getNotes()).slice(0, 4);
-const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
-const outside = (await getOutside()).slice(0, 3);
-// Three or more cards get a mosaic with a large first tile; fewer sit side by side.
-const mosaic = outside.length >= 3;
+const outside = (await getOutside()).slice(0, 2);
 ---
 
 <BaseLayout>
-  <section class="mx-auto max-w-6xl px-4 pt-2 sm:px-6 sm:pt-4">
-    <div class="relative isolate h-[68svh] max-h-[760px] min-h-[460px] overflow-hidden rounded-[1.75rem] bg-surface sm:h-[78svh]">
+  <div class="mx-auto max-w-4xl space-y-12 px-4 pt-2 sm:px-6">
+    <section class="relative isolate h-[54svh] max-h-[500px] min-h-[340px] overflow-hidden rounded-2xl bg-surface">
       <Image
         src={peaks}
         alt="Twin granite peaks rising above forested ridges, with snow-capped mountains behind them under a clear blue sky."
         width={1920}
-        widths={[640, 960, 1280, 1920, 2560]}
-        sizes="(min-width: 1152px) 1104px, 100vw"
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 896px) 848px, 100vw"
         loading="eager"
         fetchpriority="high"
         class="absolute inset-0 -z-10 size-full object-cover object-[56%_50%]"
       />
       <div class="absolute inset-0 -z-10 bg-linear-to-t from-[#0c110e]/80 via-[#0c110e]/20 via-55% to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 p-6 text-[#f5f1e8] sm:p-10 lg:p-14">
-        <h1 class="text-5xl font-medium tracking-tight sm:text-7xl lg:text-8xl">{site.name}</h1>
-        <p class="mt-4 max-w-xl text-lg leading-snug text-[#f5f1e8]/85 sm:text-xl">{site.tagline}</p>
+      <div class="absolute inset-x-0 bottom-0 p-6 text-[#f5f1e8] sm:p-8">
+        <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{site.name}</h1>
+        <p class="mt-2 text-lg text-[#f5f1e8]/85">{site.tagline}</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
-    <div>
-      <p class="eyebrow">About</p>
-      <h2 class="mt-3 text-4xl font-medium tracking-tight sm:text-5xl">Hi, I'm Amir.</h2>
-    </div>
-    <div class="md:pt-9">
-      <div class="space-y-5 text-lg leading-relaxed text-ink-soft">
-        {site.intro.map((paragraph) => <p>{paragraph}</p>)}
+    <section>
+      <div class="prose-site prose-lg">
+        <About />
       </div>
-      <SocialLinks class="mt-8" />
-      <a
-        href="/work/"
-        class="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-moss hover:text-moss-strong"
-      >
-        Work, publications &amp; education
-        <Icon name="arrowRight" class="size-4 transition-transform group-hover:translate-x-0.5" />
-      </a>
-    </div>
-  </section>
+      <SocialLinks class="mt-7" />
+    </section>
 
-  <section class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHeading title="What I'm building" href="/projects/" linkLabel="All projects" />
-    <FeaturedWork />
-  </section>
-
-  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
-    <SectionHeading title="Skills" />
-    <Skills />
-  </section>
-
-  {
-    notes.length > 0 && (
-      <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
-        <SectionHeading title="Notes" href="/notes/" linkLabel="All notes" />
-        <NoteList notes={notes} />
-      </section>
-    )
-  }
-
-  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
-    <SectionHeading
-      title="Earlier projects"
-      description="Research and side projects from before RailtownAI, mostly computer vision, medical imaging, and reinforcement learning."
-      href="/projects/"
-      linkLabel="All projects"
-    />
-    <div class="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-      {featured.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
-
-  {
-    outside.length > 0 && (
-      <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
-        <SectionHeading title="Outside work" href="/outside/" linkLabel="More" />
-        <div class:list={['grid gap-4', mosaic ? 'sm:grid-cols-3' : 'sm:grid-cols-2']}>
-          {outside.map((item, i) => (
-            <a
-              href="/outside/"
-              class:list={[
-                'group relative block overflow-hidden rounded-2xl bg-surface',
-                mosaic && i === 0 ? 'aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto' : 'aspect-[4/3]',
-              ]}
-            >
-              <Image
-                src={item.data.image}
-                alt={item.data.imageAlt}
-                width={1280}
-                widths={[480, 800, 1280]}
-                sizes={mosaic && i > 0 ? '(min-width: 640px) 33vw, 100vw' : '(min-width: 640px) 66vw, 100vw'}
-                class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-              <div class="absolute inset-0 bg-linear-to-t from-[#0c110e]/70 via-transparent to-transparent" />
-              <p class="absolute bottom-0 left-0 p-5 font-display text-lg font-medium text-[#f5f1e8] sm:text-xl">
-                {item.data.title}
-              </p>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
+    <section class="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Outside work">
+      {
+        outside.map((item) => (
+          <a href="/outside/" class="group relative block aspect-square overflow-hidden rounded-2xl bg-surface sm:aspect-[16/10]">
+            <Image
+              src={item.data.image}
+              alt={item.data.imageAlt}
+              width={960}
+              widths={[320, 480, 640, 960]}
+              sizes="(min-width: 896px) 416px, 50vw"
+              class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <div class="absolute inset-0 bg-linear-to-t from-[#0c110e]/75 via-[#0c110e]/10 to-transparent" />
+            <p class="absolute inset-x-0 bottom-0 p-4 text-sm font-medium text-[#f5f1e8] sm:p-5 sm:text-base">
+              {item.data.title}
+            </p>
+          </a>
+        ))
+      }
+    </section>
+  </div>
 </BaseLayout>

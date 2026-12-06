@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-@import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/inter';
 
 /*
@@ -12,7 +11,6 @@
   --paper: #f5f1e8;
   --surface: #ece6d9;
   --figure: #fbfaf6;
-  --code-bg: #fbfaf6;
   --ink: #1d231f;
   --ink-soft: #3a423c;
   --muted: #5f675d;
@@ -20,7 +18,6 @@
   --moss: #3d6a4c;
   --moss-strong: #2c5139;
   --amber: #a8642a;
-  --scrim: 18 24 20;
   color-scheme: light;
 }
 
@@ -28,7 +25,6 @@
   --paper: #111512;
   --surface: #192019;
   --figure: #e9e6dd;
-  --code-bg: #0c100d;
   --ink: #ebe6da;
   --ink-soft: #cdc8bb;
   --muted: #9aa294;
@@ -36,7 +32,6 @@
   --moss: #93bb9c;
   --moss-strong: #b3d3b9;
   --amber: #e2aa6c;
-  --scrim: 8 10 9;
   color-scheme: dark;
 }
 
@@ -44,7 +39,6 @@
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-figure: var(--figure);
-  --color-code: var(--code-bg);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
@@ -53,7 +47,6 @@
   --color-moss-strong: var(--moss-strong);
   --color-amber: var(--amber);
 
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -62,7 +55,6 @@
 @layer base {
   html {
     @apply bg-paper text-ink antialiased;
-    font-feature-settings: 'ss01', 'cv11';
     scroll-padding-top: 5rem;
   }
 
@@ -83,8 +75,6 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
     text-wrap: balance;
   }
 
@@ -102,56 +92,20 @@
     @apply text-xs font-medium tracking-[0.16em] text-amber uppercase;
   }
 
+  /* Text that comes from Markdown files. */
   .prose-site {
-    @apply prose prose-lg max-w-none;
+    @apply prose max-w-none;
     --tw-prose-body: var(--ink-soft);
     --tw-prose-headings: var(--ink);
-    --tw-prose-lead: var(--muted);
     --tw-prose-links: var(--moss);
     --tw-prose-bold: var(--ink);
+    --tw-prose-bullets: var(--muted);
     --tw-prose-counters: var(--muted);
-    --tw-prose-bullets: var(--line);
-    --tw-prose-hr: var(--line);
-    --tw-prose-quotes: var(--ink);
-    --tw-prose-quote-borders: var(--amber);
-    --tw-prose-captions: var(--muted);
-    --tw-prose-code: var(--ink);
-    --tw-prose-pre-code: inherit;
-    --tw-prose-pre-bg: var(--surface);
-    --tw-prose-th-borders: var(--line);
-    --tw-prose-td-borders: var(--line);
-  }
-
-  .prose-site :where(h2, h3) {
-    @apply font-display font-medium tracking-tight;
   }
 
   .prose-site :where(a) {
     @apply decoration-moss/30 underline-offset-4 hover:decoration-moss;
   }
-
-  .prose-site :where(pre) {
-    @apply rounded-xl border border-line;
-  }
-
-  .prose-site :where(code):not(pre code) {
-    @apply rounded bg-surface px-1.5 py-0.5 font-normal before:content-none after:content-none;
-  }
-
-  .prose-site .katex-display {
-    @apply overflow-x-auto overflow-y-hidden py-2;
-  }
-}
-
-/* Shiki dual themes: follow the site theme, not the OS. Only the block gets a
-   background; the spans inherit --shiki-dark-bg too, so they must not use it. */
-[data-theme='dark'] .astro-code {
-  background-color: var(--shiki-dark-bg) !important;
-}
-
-[data-theme='dark'] .astro-code,
-[data-theme='dark'] .astro-code span {
-  color: var(--shiki-dark) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

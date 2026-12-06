@@ -1,12 +1,14 @@
 ---
-title: Removing artifacts from photoacoustic RF data with Pix2Pix
-summary: A Pix2Pix GAN that cleans artifacts out of pre-beamformed radio-frequency photoacoustic data, compared against averaging and SVD denoising.
+title: Removing artifacts from photoacoustic data
+summary: A Pix2Pix GAN that cleans up noisy photoacoustic imaging signals.
 image: ../../assets/projects/pat.png
 imageAlt: Grid of photoacoustic channel-data plots comparing reference, noisy, averaged, SVD-denoised, and GAN-denoised signals.
-tags: [GANs, medical imaging]
 links:
-  code: https://github.com/amir-refaee/past-projects/blob/main/train-GAN.py
-  paper: https://opg.optica.org/boe/fulltext.cfm?uri=boe-12-10-6184&id=458664
+  - label: Paper
+    url: https://opg.optica.org/boe/fulltext.cfm?uri=boe-12-10-6184&id=458664
+  - label: Code
+    url: https://github.com/amir-refaee/past-projects/blob/main/train-GAN.py
 order: 1
-featured: true
 ---
+
+Works on pre-beamformed radio-frequency data, and is compared against averaging and SVD denoising.

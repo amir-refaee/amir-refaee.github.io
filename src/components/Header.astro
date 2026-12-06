@@ -7,8 +7,8 @@ const isActive = (href: string) => path === href || path.startsWith(href);
 ---
 
 <header class="sticky top-0 z-40 border-b border-transparent bg-paper/85 backdrop-blur-md transition-colors [&.is-scrolled]:border-line" data-header>
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6 sm:py-4">
-    <a href="/" class="group flex items-center gap-2.5 font-display text-lg font-medium tracking-tight text-ink sm:text-xl">
+  <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6 sm:py-4">
+    <a href="/" class="group flex items-center gap-2.5 text-lg font-semibold tracking-tight text-ink">
       <svg viewBox="0 0 32 32" class="size-7 shrink-0 text-moss transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true">
         <rect width="32" height="32" rx="9" fill="currentColor" />
         <path d="M5 23.5 12.5 12l4.5 7 3-4 7 8.5Z" fill="var(--paper)" />
@@ -46,7 +46,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     </div>
 
     <nav aria-label="Main" class="-mx-3 w-full sm:hidden">
-      <ul class="flex items-center justify-between">
+      <ul class="flex items-center gap-1">
         {
           nav.map((item) => (
             <li>

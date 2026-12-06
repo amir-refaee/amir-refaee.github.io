@@ -17,7 +17,7 @@ export const roles: Role[] = [
     start: 'Oct 2024',
     end: 'Present',
     summary:
-      'Founding engineer and maintainer of Railtracks, an open-source Python framework for agentic AI applications and multi-agent workflows. Built its core APIs for agent orchestration, tool use, RAG, multimodal inputs, and observability, plus evaluation harnesses with LLM-as-a-judge pipelines. Machine Learning Engineer until Oct 2025.',
+      'Founding engineer and maintainer of Railtracks, an open-source Python framework for building agents. Machine Learning Engineer until Oct 2025.',
     link: { label: 'Railtracks on GitHub', href: 'https://github.com/RailtownAI/railtracks' },
   },
   {
@@ -84,6 +84,13 @@ export const publications: Publication[] = [
     year: 2018,
     url: 'https://link.springer.com/article/10.1007/s12021-018-9405-x',
   },
+];
+
+export const skills = [
+  { area: 'Agents and LLMs', items: 'Agent orchestration, multi-agent workflows, tool use, RAG, LLM SDKs, LiteLLM, Azure AI Foundry' },
+  { area: 'Evaluation and R&D', items: 'Model evaluation, LLM-as-a-judge, reasoning behaviour, fine-tuning, literature review' },
+  { area: 'Machine learning', items: 'PyTorch, Hugging Face, computer vision, reinforcement learning, GANs' },
+  { area: 'Engineering', items: 'Python, C/C++, CUDA, Docker, CI/CD, AWS' },
 ];
 
 export const education = [

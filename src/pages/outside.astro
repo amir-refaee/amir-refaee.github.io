@@ -13,16 +13,16 @@ const items = await Promise.all(
 <BaseLayout title="Outside work" description="Exploring the mountains of British Columbia, and cycling.">
   <PageHeader title="Outside work" />
 
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6">
     {
       items.length === 0 ? (
         <p class="rounded-2xl border border-dashed border-line px-6 py-10 text-center text-muted">More here soon.</p>
       ) : (
-        <div class="space-y-20 md:space-y-28">
+        <div class="space-y-14">
           {items.map(({ item, Content }, i) => (
             <article
               class:list={[
-                'md:grid md:items-center md:gap-12',
+                'md:grid md:items-center md:gap-10',
                 i % 2 === 1 ? 'md:grid-cols-[2fr_3fr]' : 'md:grid-cols-[3fr_2fr]',
               ]}
             >
@@ -33,14 +33,14 @@ const items = await Promise.all(
                   alt={item.data.imageAlt}
                   width={1440}
                   widths={[640, 960, 1440, 1920]}
-                  sizes="(min-width: 1152px) 660px, (min-width: 768px) 60vw, 100vw"
+                  sizes="(min-width: 896px) 485px, (min-width: 768px) 60vw, 100vw"
                   class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover"
                 />
                 {item.data.caption && <figcaption class="mt-2 text-sm text-muted">{item.data.caption}</figcaption>}
               </figure>
               <div class="mt-6 md:mt-0">
                 {item.data.draft && <p class="eyebrow mb-2">Draft</p>}
-                <h2 class="text-2xl font-medium tracking-tight sm:text-3xl">{item.data.title}</h2>
+                <h2 class="text-xl font-semibold tracking-tight">{item.data.title}</h2>
                 <div class="prose-site mt-3 prose-p:my-3">
                   <Content />
                 </div>

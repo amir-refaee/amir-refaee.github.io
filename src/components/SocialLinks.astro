@@ -2,14 +2,14 @@
 import { site } from '../data/site';
 import Icon from './Icon.astro';
 
-type Props = { class?: string; showRss?: boolean };
-const { class: className = '', showRss = false } = Astro.props;
+type Props = { class?: string };
+const { class: className = '' } = Astro.props;
 
 const linkClass =
   'inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm text-ink-soft transition-colors hover:border-moss hover:text-moss';
 ---
 
-<ul class:list={['flex flex-wrap gap-2', className]}>
+<ul id="contact" class:list={['flex flex-wrap gap-2', className]}>
   <li>
     <a href={site.links.github} class={linkClass} rel="me noopener" target="_blank">
       <Icon name="github" class="size-3.5" />GitHub
@@ -31,15 +31,6 @@ const linkClass =
       <Icon name="mail" class="size-3.5" />Email
     </a>
   </li>
-  {
-    showRss && (
-      <li>
-        <a href="/rss.xml" class={linkClass}>
-          <Icon name="rss" class="size-3.5" />RSS
-        </a>
-      </li>
-    )
-  }
 </ul>
 
 <script>

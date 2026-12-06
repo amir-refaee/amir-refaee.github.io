@@ -2,46 +2,20 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const notes = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/notes' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
-    // The paper (or book, talk, post) the note is about, if any.
-    source: z
-      .object({
-        title: z.string(),
-        authors: z.string().optional(),
-        year: z.number().optional(),
-        url: z.url().optional(),
-      })
-      .optional(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
-});
-
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // The one-liner shown before the row is expanded. The rest goes in the Markdown body.
       summary: z.string(),
-      image: image(),
-      imageAlt: z.string(),
-      tags: z.array(z.string()).default([]),
-      links: z
-        .object({
-          code: z.url().optional(),
-          paper: z.url().optional(),
-          reference: z.url().optional(),
-        })
-        .default({}),
-      // Lower numbers come first. Featured projects also show on the home page.
+      image: image().optional(),
+      imageAlt: z.string().default(''),
+      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+      // Current projects sit at the top; everything else is under "Earlier projects".
+      current: z.boolean().default(false),
+      // Lower numbers come first.
       order: z.number().default(100),
-      featured: z.boolean().default(false),
       draft: z.boolean().default(false),
     }),
 });
@@ -59,4 +33,4 @@ const outside = defineCollection({
     }),
 });
 
-export const collections = { notes, projects, outside };
+export const collections = { projects, outside };

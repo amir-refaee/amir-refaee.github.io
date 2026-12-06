@@ -3,15 +3,13 @@ import { site } from '../data/site';
 import SocialLinks from './SocialLinks.astro';
 
 const year = new Date().getFullYear();
+// The home page already shows the links under the intro.
+const showLinks = Astro.url.pathname !== '/';
 ---
 
-<footer id="contact" class="mt-24 border-t border-line">
-  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto] md:items-end">
-    <div>
-      <p class="font-display text-2xl font-medium tracking-tight">Get in touch</p>
-      <p class="mt-2 max-w-md text-muted">Happy to talk about agents, evaluation, or Railtracks.</p>
-      <SocialLinks class="mt-5" showRss />
-    </div>
+<footer class="mt-20 border-t border-line">
+  <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-4 py-8 sm:px-6">
     <p class="text-sm text-muted">&copy; {year} {site.name}</p>
+    {showLinks && <SocialLinks />}
   </div>
 </footer>

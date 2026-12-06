@@ -17,9 +17,9 @@ npm run dev        # http://localhost:4321
 
 | To change…                        | Edit                                     |
 | --------------------------------- | ---------------------------------------- |
-| Name, tagline, intro, links       | `src/data/site.ts`                       |
-| Jobs, publications, education     | `src/data/work.ts`                       |
-| Notes                             | `src/content/notes/*.md`                 |
+| Name, tagline, links, menu        | `src/data/site.ts`                       |
+| Home page intro                   | `src/content/about.md`                   |
+| Jobs, publications, skills, education | `src/data/work.ts`                   |
 | Projects                          | `src/content/projects/*.md`              |
 | Outside-work cards                | `src/content/outside/*.md`               |
 | Colours and fonts                 | `src/styles/global.css` (`:root` tokens) |
@@ -27,11 +27,11 @@ npm run dev        # http://localhost:4321
 
 ### Drafts
 
-Any note, project, or outside entry with `draft: true` in its frontmatter (and any role in `work.ts` with `draft: true`) shows up in `npm run dev` with a **Draft** label, and is left out of production builds. Use it for anything half-written.
+Any project or outside entry with `draft: true` in its frontmatter (and any role in `work.ts` with `draft: true`) shows up in `npm run dev` with a **Draft** label, and is left out of production builds. Use it for anything half-written.
 
-### Writing a note
+### Adding a project
 
-Copy `src/content/notes/how-notes-work.md`, rename it (the file name becomes the URL), and fill in the frontmatter. Notes support KaTeX math (`$inline$`, `$$display$$`), code blocks, and footnotes. New notes show up on the home page, in `/notes/`, and in the RSS feed at `/rss.xml`.
+Copy a file in `src/content/projects/`. The `summary` is the one-liner people see first; the Markdown body, image, and links show when the row is expanded. `current: true` puts it under **Now**, anything else goes under **Earlier**.
 
 ## Deploying
 

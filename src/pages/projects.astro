@@ -1,30 +1,28 @@
 ---
-import FeaturedWork from '../components/FeaturedWork.astro';
 import PageHeader from '../components/PageHeader.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import ProjectList from '../components/ProjectList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProjects } from '../lib/content';
 
 const projects = await getProjects();
+const current = projects.filter((project) => project.data.current);
+const earlier = projects.filter((project) => !project.data.current);
 ---
 
-<BaseLayout title="Projects" description="Railtracks, an open-source framework for LLM agents, and earlier projects in computer vision, medical imaging, and reinforcement learning.">
-  <PageHeader title="Projects">
-    <p>What I'm building now, followed by earlier research and side projects.</p>
-  </PageHeader>
+<BaseLayout
+  title="Projects"
+  description="Railtracks, an open-source framework for building agents, and earlier projects in computer vision, medical imaging, and reinforcement learning."
+>
+  <PageHeader title="Projects" />
 
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <FeaturedWork />
+  <div class="mx-auto max-w-4xl space-y-14 px-4 sm:px-6">
+    <section>
+      <h2 class="mb-4 text-xl font-semibold tracking-tight">Now</h2>
+      <ProjectList projects={current} />
+    </section>
+    <section>
+      <h2 class="mb-4 text-xl font-semibold tracking-tight">Earlier</h2>
+      <ProjectList projects={earlier} />
+    </section>
   </div>
-
-  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
-    <SectionHeading
-      title="Earlier projects"
-      description="Research and side projects from before RailtownAI, mostly computer vision, medical imaging, and reinforcement learning."
-    />
-    <div class="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
 </BaseLayout>

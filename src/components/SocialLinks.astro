@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { withBase } from '../lib/url';
 import Icon from './Icon.astro';
 
 type Props = { class?: string };
@@ -27,7 +28,7 @@ const linkClass =
   </li>
   <li>
     {/* Readable without a mail app; the real mailto: is assembled in the browser to slow down scrapers. */}
-    <a href="/#contact" class={linkClass} data-email-user={site.email.user} data-email-domain={site.email.domain}>
+    <a href={withBase('/#contact')} class={linkClass} data-email-user={site.email.user} data-email-domain={site.email.domain}>
       <Icon name="mail" class="size-3.5" /><span class="sr-only">Email: </span>{site.email.user} [at] {site.email.domain}
     </a>
   </li>

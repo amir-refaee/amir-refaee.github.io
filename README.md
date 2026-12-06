@@ -35,6 +35,8 @@ Copy a file in `src/content/projects/`. The `summary` is the one-liner people se
 
 `.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup: in the repo go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 
+The repo name decides the address: `amir-refaee.github.io` is served from the domain root, and any other name from `/<repo>/`. The workflow detects this, so write internal links as `withBase('/path/')` to work in both.
+
 ### Vercel
 
 Import the repo at [vercel.com/new](https://vercel.com/new). Vercel detects Astro automatically, so the defaults are right (build `npm run build`, output `dist`). Every pushed branch gets a preview URL, and `main` goes to production.

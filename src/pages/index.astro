@@ -5,13 +5,14 @@ import { Content as About } from '../content/about.md';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getOutside } from '../lib/content';
+import { withBase } from '../lib/url';
 import peaks from '../assets/photos/peaks.jpg';
 
 const outside = (await getOutside()).slice(0, 2);
 ---
 
 <BaseLayout>
-  <script is:inline>
+  <script is:inline define:vars={{ base: withBase('') }}>
     // Section links from the old one-page site.
     (() => {
       const moved = {
@@ -21,7 +22,7 @@ const outside = (await getOutside()).slice(0, 2);
         '#school': '/work/#education',
       };
       const page = moved[location.hash];
-      if (page) location.replace(page);
+      if (page) location.replace(base + page);
     })();
   </script>
   <div class="mx-auto max-w-4xl space-y-12 px-4 pt-2 sm:px-6">
@@ -53,7 +54,7 @@ const outside = (await getOutside()).slice(0, 2);
     <section class="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Outside work">
       {
         outside.map((item) => (
-          <a href="/outside/" class="group relative block aspect-square overflow-hidden rounded-2xl bg-surface sm:aspect-[16/10]">
+          <a href={withBase('/outside/')} class="group relative block aspect-square overflow-hidden rounded-2xl bg-surface sm:aspect-[16/10]">
             <Image
               src={item.data.image}
               alt={item.data.imageAlt}

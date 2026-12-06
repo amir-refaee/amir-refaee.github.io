@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/url';
 import peaks from '../assets/photos/peaks.jpg';
 
 type Props = { title?: string; description?: string };
@@ -22,8 +23,8 @@ const ogImage = await getImage({ src: peaks, width: 1200, height: 630, format: '
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)" />
 

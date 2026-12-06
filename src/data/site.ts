@@ -1,8 +1,7 @@
-// Everything about you that shows up in more than one place lives here.
+// Details used across the whole site.
 
 export const site = {
   name: 'Amir Refaee',
-  title: 'Amir Refaee',
   description:
     'Senior machine learning engineer in Vancouver, and founding engineer and maintainer of Railtracks, an open-source Python framework for building LLM agents.',
   // Shown over the hero photo on the home page. The paragraphs below it are in src/content/about.md.

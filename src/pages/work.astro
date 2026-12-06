@@ -5,7 +5,6 @@ import { site } from '../data/site';
 import { education, publications, roles, skills } from '../data/work';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const visibleRoles = roles.filter((role) => import.meta.env.DEV || !role.draft);
 const name = site.name;
 const rowClass = 'grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[10rem_1fr]';
 ---
@@ -23,14 +22,13 @@ const rowClass = 'grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[10rem_1fr]';
       <h2 class="mb-4 text-xl font-semibold tracking-tight">Experience</h2>
       <ol class="divide-y divide-line border-y border-line">
         {
-          visibleRoles.map((role) => (
+          roles.map((role) => (
             <li class={rowClass}>
               <p class="text-sm text-muted tabular-nums sm:pt-1">
                 {role.start} – {role.end}
               </p>
               <div>
                 <h3 class="text-lg font-semibold tracking-tight">
-                  {role.draft && <span class="eyebrow mr-2 align-middle">Draft</span>}
                   {role.title}
                 </h3>
                 <p class="mt-0.5 text-ink-soft">{role.org}</p>

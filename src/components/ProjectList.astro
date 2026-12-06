@@ -17,12 +17,11 @@ const rows = await Promise.all(
 
 <div class="divide-y divide-line border-y border-line">
   {
-    rows.map(({ title, summary, image, imageAlt, links, draft, hasBody, Content }) => (
+    rows.map(({ title, summary, image, imageAlt, links, hasBody, Content }) => (
       <details class="group">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
           <div>
             <h3 class="text-lg font-semibold tracking-tight transition-colors group-hover:text-moss">
-              {draft && <span class="eyebrow mr-2 align-middle">Draft</span>}
               {title}
             </h3>
             <p class="mt-1 text-muted">{summary}</p>

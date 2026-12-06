@@ -1,6 +1,6 @@
 ---
 // Small inline icon set. Stroke icons are from Lucide; brand marks are filled.
-type Props = { name: keyof typeof icons; class?: string; label?: string };
+type Props = { name: keyof typeof icons; class?: string };
 
 const stroke = (body: string) => ({ body, filled: false });
 const filled = (body: string) => ({ body, filled: true });
@@ -24,7 +24,7 @@ const icons = {
   moon: stroke('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
 };
 
-const { name, class: className = 'size-4', label } = Astro.props;
+const { name, class: className = 'size-4' } = Astro.props;
 const icon = icons[name];
 ---
 
@@ -37,8 +37,6 @@ const icon = icons[name];
   stroke-width="1.75"
   stroke-linecap="round"
   stroke-linejoin="round"
-  role={label ? 'img' : undefined}
-  aria-label={label}
-  aria-hidden={label ? undefined : 'true'}
+  aria-hidden="true"
   set:html={icon.body}
 />

@@ -1,4 +1,4 @@
-// The Work page. Entries marked `draft: true` only show up in `npm run dev`.
+// The Work page.
 
 export type Role = {
   title: string;
@@ -7,7 +7,6 @@ export type Role = {
   end: string;
   summary?: string;
   link?: { label: string; href: string };
-  draft?: boolean;
 };
 
 export const roles: Role[] = [

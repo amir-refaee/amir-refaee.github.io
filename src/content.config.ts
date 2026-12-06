@@ -16,7 +16,6 @@ const projects = defineCollection({
       current: z.boolean().default(false),
       // Lower numbers come first.
       order: z.number().default(100),
-      draft: z.boolean().default(false),
     }),
 });
 
@@ -27,9 +26,7 @@ const outside = defineCollection({
       title: z.string(),
       image: image(),
       imageAlt: z.string(),
-      caption: z.string().optional(),
       order: z.number().default(100),
-      draft: z.boolean().default(false),
     }),
 });
 

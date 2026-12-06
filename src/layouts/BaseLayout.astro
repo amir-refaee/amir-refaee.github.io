@@ -9,7 +9,7 @@ import peaks from '../assets/photos/peaks.jpg';
 type Props = { title?: string; description?: string };
 
 const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : site.title;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = await getImage({ src: peaks, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 ---

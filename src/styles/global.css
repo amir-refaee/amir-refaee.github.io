@@ -4,7 +4,7 @@
 @import '@fontsource-variable/inter';
 
 /*
- * Palette: warm linen paper, forest ink, moss and golden-hour amber.
+ * Palette: warm linen paper, forest ink, and moss.
  * Every colour is a token here; components only use the Tailwind names below.
  */
 :root {
@@ -17,7 +17,6 @@
   --line: #d8d0bf;
   --moss: #3d6a4c;
   --moss-strong: #2c5139;
-  --amber: #a8642a;
   color-scheme: light;
 }
 
@@ -31,7 +30,6 @@
   --line: #2b332c;
   --moss: #93bb9c;
   --moss-strong: #b3d3b9;
-  --amber: #e2aa6c;
   color-scheme: dark;
 }
 
@@ -45,7 +43,6 @@
   --color-line: var(--line);
   --color-moss: var(--moss);
   --color-moss-strong: var(--moss-strong);
-  --color-amber: var(--amber);
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
@@ -86,10 +83,6 @@
 @layer components {
   .link {
     @apply text-moss underline decoration-moss/30 decoration-1 underline-offset-[5px] transition-colors hover:decoration-moss;
-  }
-
-  .eyebrow {
-    @apply text-xs font-medium tracking-[0.16em] text-amber uppercase;
   }
 
   /* Text that comes from Markdown files. */

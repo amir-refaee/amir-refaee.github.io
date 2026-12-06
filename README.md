@@ -15,19 +15,15 @@ npm run dev        # http://localhost:4321
 
 ## Where things live
 
-| To change…                        | Edit                                     |
-| --------------------------------- | ---------------------------------------- |
-| Name, tagline, links, menu        | `src/data/site.ts`                       |
-| Home page intro                   | `src/content/about.md`                   |
-| Jobs, publications, skills, education | `src/data/work.ts`                   |
-| Projects                          | `src/content/projects/*.md`              |
-| Outside-work cards                | `src/content/outside/*.md`               |
-| Colours and fonts                 | `src/styles/global.css` (`:root` tokens) |
-| Photos and project images         | `src/assets/`                            |
-
-### Drafts
-
-Any project or outside entry with `draft: true` in its frontmatter (and any role in `work.ts` with `draft: true`) shows up in `npm run dev` with a **Draft** label, and is left out of production builds. Use it for anything half-written.
+| To change…                            | Edit                                     |
+| ------------------------------------- | ---------------------------------------- |
+| Name, tagline, links, menu            | `src/data/site.ts`                       |
+| Home page intro                       | `src/content/about.md`                   |
+| Jobs, publications, skills, education | `src/data/work.ts`                       |
+| Projects                              | `src/content/projects/*.md`              |
+| Outside-work cards                    | `src/content/outside/*.md`               |
+| Colours and fonts                     | `src/styles/global.css` (`:root` tokens) |
+| Photos and project images             | `src/assets/`                            |
 
 ### Adding a project
 

@@ -9,6 +9,8 @@ const site = process.env.SITE_URL || 'https://amir-refaee.github.io';
 
 export default defineConfig({
   site,
+  // GitHub Pages serves a repo that isn't named <user>.github.io from /<repo>/.
+  base: process.env.BASE_PATH || '/',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

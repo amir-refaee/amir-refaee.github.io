@@ -1,10 +1,11 @@
 ---
 import { site } from '../data/site';
+import { withBase } from '../lib/url';
 import SocialLinks from './SocialLinks.astro';
 
 const year = new Date().getFullYear();
 // The home page already shows the links under the intro.
-const showLinks = Astro.url.pathname !== '/';
+const showLinks = Astro.url.pathname !== withBase('/');
 ---
 
 <footer class="mt-20 border-t border-line">
